@@ -132,7 +132,7 @@ export const login = async (req, res) => {
     }).select("+password");
 
     if (!user) {
-      return res.status(401).json({
+      return res.status(400).json({
         success: false,
         message: "Invalid email or password",
       });
@@ -141,7 +141,7 @@ export const login = async (req, res) => {
     const passwordMatch = await bcrypt.compare(password, user.password);
 
     if (!passwordMatch) {
-      return res.status(401).json({
+      return res.status(400).json({
         success: false,
         message: "Invalid email or password",
       });
